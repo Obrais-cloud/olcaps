@@ -288,7 +288,8 @@ def main():
         return
 
     # Scan all models in parallel
-    console.print(f"[dim]Scanning {len(raw_models)} models...[/]")
+    if not args.json_output:
+        console.print(f"[dim]Scanning {len(raw_models)} models...[/]")
     models: list[ModelCaps] = []
 
     with ThreadPoolExecutor(max_workers=8) as pool:
