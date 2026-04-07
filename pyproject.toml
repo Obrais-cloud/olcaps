@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "olcaps"
+version = "0.1.0"
+description = "Capability scanner for Ollama models — detect vision, embeddings, tool calling, code, and more"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Brais Revalderia" }]
+dependencies = [
+    "requests>=2.31",
+    "rich>=13.0",
+]
+
+[project.scripts]
+olcaps = "olcaps.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/olcaps"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/olcaps"]
