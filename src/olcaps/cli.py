@@ -448,6 +448,7 @@ def cmd_scan(args: argparse.Namespace) -> None:
         SpinnerColumn(),
         TextColumn("[progress.description]{task.description}"),
         console=console,
+        disable=args.json,
     ) as progress:
         for name in model_names:
             task = progress.add_task(f"Probing {name}...", total=None)
