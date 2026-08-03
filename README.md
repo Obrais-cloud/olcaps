@@ -1,8 +1,6 @@
 # olcaps
 
-Ollama model capability scanner. Instantly see what each local model can do: completion, vision, tools, thinking, embeddings, fill-in-middle, and code specialization.
-
-Uses Ollama's `/api/show` capabilities field with heuristics for code detection and stale reasoning model warnings.
+Capability scanner for Ollama models — detect vision, embeddings, tool calling, code generation, and structured output.
 
 ## Install
 
@@ -12,56 +10,61 @@ pip install -e .
 
 ## Usage
 
+Scan all local models:
+
 ```bash
-# Scan all models
 olcaps
+```
 
-# Filter by capability
-olcaps --vision
-olcaps --tools
-olcaps --thinking
-olcaps --tools --thinking   # combined: models with BOTH
+Scan a specific model:
 
-# Detail view for a specific model
-olcaps qwen3.5
+```bash
+olcaps scan llama3.2
+```
 
-# JSON output (all models)
-olcaps --json
+Scan only specific capabilities:
 
-# JSON output (single model)
-olcaps qwen3.5 --json
+```bash
+olcaps scan llama3.2 --caps vision,tool_calling
+```
 
-# Custom Ollama host
-olcaps --host http://192.168.1.100:11434
+JSON output:
 
-# Include errored models in output
-olcaps --all
+```bash
+olcaps --json scan
+```
+
+List available probes:
+
+```bash
+olcaps list
 ```
 
 ## Capabilities Detected
 
-| Capability | Source | Description |
-|---|---|---|
-| **completion** | API | Text generation |
-| **vision** | API | Image understanding (multimodal) |
-| **tools** | API | Function/tool calling |
-| **thinking** | API | Chain-of-thought reasoning |
-| **embedding** | API | Vector embeddings |
-| **insert** | API | Fill-in-the-middle code completion |
-| **code** | Heuristic | Code-specialized model (name-based detection) |
+| Probe | What it tests |
+|-------|---------------|
+| `vision` | Sends a tiny image and checks if the model can process it |
+| `embeddings` | Attempts to generate embeddings and reports dimension |
+| `tool_calling` | Sends a tool spec and checks if the model returns tool_calls |
+| `code` | Asks for a Python function and checks for code patterns |
+| `structured_output` | Requests JSON format output and validates parsing |
 
-### Stale Model Detection
+## Configuration
 
-Models like `deepseek-r1` and `qwq` are known reasoning models but may not report `thinking` if they were pulled before Ollama added thinking detection. These show `?` in the table with a re-pull suggestion.
+Set `OLLAMA_HOST` to point to a remote instance:
 
-## Output Formats
+```bash
+export OLLAMA_HOST=http://192.168.1.100:11434
+olcaps
+```
 
-**Table** (default) — Rich terminal table with color-coded capability matrix.
+Or use `--host`:
 
-**JSON** (`--json`) — Machine-readable output for scripting and integration with other tools.
+```bash
+olcaps --host http://192.168.1.100:11434
+```
 
-## Requirements
+## License
 
-- Python 3.11+
-- Ollama running locally (or accessible via `--host`)
-- `requests`, `rich`
+MIT
